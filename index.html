@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHTSA recalls and complaints by make, model and model year (2012-2024)</title><meta name="description" content="For every make, model and model year from 2012 to 2024 of 40 car and light-truck brands: how many NHTSA safety recall campaigns cover it, how many carry a ">
+<style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;color:#1f2328;background:#fff}
+a{color:#c2410c}table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}th,td{border:1px solid #d0d7de;padding:4px 8px;text-align:left}
+code{background:#f6f8fa;padding:1px 4px;border-radius:4px}pre{background:#f6f8fa;padding:12px;overflow-x:auto}.dl{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px 16px}
+footer{margin-top:40px;font-size:14px;color:#57606a}</style></head><body>
+<div class="dl"><strong>Download:</strong><ul><li><a href="nhtsa-recalls-complaints-by-model-2012-2024.csv" download>nhtsa-recalls-complaints-by-model-2012-2024.csv</a> (444 KB)</li><li><a href="nhtsa-recalls-complaints-by-model-2012-2024.json" download>nhtsa-recalls-complaints-by-model-2012-2024.json</a> (2,397 KB)</li></ul><a href="https://github.com/irvineautosales/car-recalls-complaints-by-model-2012-2024">Source and rebuild script on GitHub</a></div>
+<h1>NHTSA recalls and complaints by make, model and model year (2012-2024)</h1>
+<p>For every make, model and model year from 2012 to 2024 of 40 car and light-truck brands: how many NHTSA safety recall campaigns cover it, how many carry a "Do Not Drive" or "Park Outside" advisory, how many owner complaints were filed with NHTSA (with crash, fire, injury and death counts) and the component mentioned most often.</p>
+<ul>
+<li><strong>Dataset page:</strong> <a href="https://www.irvineautosales.com/tools/car-recalls-complaints-by-model-2012-2024/">https://www.irvineautosales.com/tools/car-recalls-complaints-by-model-2012-2024/</a></li>
+<li><strong>Publisher:</strong> Irvine Used Cars (irvineautosales.com), Irvine, California</li>
+<li><strong>Source:</strong> U.S. DOT National Highway Traffic Safety Administration (NHTSA), ODI recall and complaint flat files - <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">https://www.nhtsa.gov/nhtsa-datasets-and-apis</a></li>
+<li><strong>Source data as of / retrieved:</strong> NHTSA flat files of 2026-11-28 / retrieved 2026-11-28</li>
+<li><strong>Coverage:</strong> Vehicles sold in the U.S., model years 2012-2024, 40 brands</li>
+<li><strong>License of this processed dataset:</strong> CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) - please credit "Irvine Used Cars, irvineautosales.com" and link to the dataset page.</li>
+<li><strong>License of the source:</strong> U.S. federal government work (NHTSA), public domain in the U.S.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><code>nhtsa-recalls-complaints-by-model-2012-2024.csv</code> - 7,120 rows, 455 KB</li>
+<li><code>nhtsa-recalls-complaints-by-model-2012-2024.json</code> - 7,120 rows, 2.5 MB</li>
+<li><code>build_dataset.py</code> + <code>common.py</code> - the scripts that download the official source files and rebuilds everything (Python 3, standard library only).</li>
+</ul>
+<h2>Data dictionary</h2>
+<h3><code>nhtsa-recalls-complaints-by-model-2012-2024.csv</code> / <code>.json</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make</code></td>
+<td>Brand as NHTSA spells it (upper case).</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Model as NHTSA spells it (upper case; e.g. F-150, CR-V).</td>
+</tr>
+<tr>
+<td><code>model_year</code></td>
+<td>Model year.</td>
+</tr>
+<tr>
+<td><code>recall_campaigns</code></td>
+<td>Number of distinct NHTSA vehicle recall campaigns that list this make/model/year.</td>
+</tr>
+<tr>
+<td><code>do_not_drive_campaigns</code></td>
+<td>Of those, campaigns with a "Do Not Drive" consumer advisory.</td>
+</tr>
+<tr>
+<td><code>park_outside_campaigns</code></td>
+<td>Of those, campaigns with a "Park Outside" advisory (fire risk).</td>
+</tr>
+<tr>
+<td><code>top_recall_component</code></td>
+<td>Component group named in the most recall campaigns for this model year (top level of the NHTSA component name).</td>
+</tr>
+<tr>
+<td><code>complaints</code></td>
+<td>Distinct NHTSA owner complaints (ODI numbers) for this make/model/year.</td>
+</tr>
+<tr>
+<td><code>complaints_with_crash</code></td>
+<td>Complaints that report a crash.</td>
+</tr>
+<tr>
+<td><code>complaints_with_fire</code></td>
+<td>Complaints that report a fire.</td>
+</tr>
+<tr>
+<td><code>injuries_reported</code></td>
+<td>Sum of injured persons reported in the complaints.</td>
+</tr>
+<tr>
+<td><code>deaths_reported</code></td>
+<td>Sum of fatalities reported in the complaints.</td>
+</tr>
+<tr>
+<td><code>top_complaint_component</code></td>
+<td>Component group mentioned most often in the complaints.</td>
+</tr>
+</tbody>
+</table>
+<h2>Method and caveats</h2>
+<ul>
+<li>Counts are not adjusted for how many vehicles were sold: a best-selling model collects more complaints. Compare similar-volume models or use the counts as a reason to look closer, not as a reliability score.</li>
+<li>NHTSA complaints are unverified reports from owners; recall campaigns are official.</li>
+<li>A recall that covers several models or years is counted once for each make/model/year it lists.</li>
+<li>Only counts are published. No complaint text, VINs, names or locations are included.</li>
+<li>Model names follow NHTSA spelling, which sometimes splits one model into variants (e.g. 2500/3500, HYBRID). Before you buy, check open recalls on the specific car by VIN at nhtsa.gov/recalls.</li>
+</ul>
+<h2>Key findings (computed from this release)</h2>
+<ol>
+<li>7,120 make/model/model-year combinations from 40 brands, model years 2012-2024.</li>
+<li>They are covered by 4,538 distinct NHTSA recall campaigns; 63 of those carry a "Do Not Drive" advisory.</li>
+<li>535,705 owner complaints were filed with NHTSA for these vehicles; 4.4% mention a crash and 1.6% a fire.</li>
+<li>Most-mentioned components in complaints (all models): Engine (15.3%), Electrical System (12.7%), Power Train (11.6%), Unknown Or Other (9.6%).</li>
+<li>Most complaints for a single model year (not adjusted for sales): 2012 Ford Focus (3,772); 2013 Ford F-150 (2,998); 2013 Ford Escape (2,753); 2017 Ford Escape (2,717); 2014 Jeep Cherokee (2,652).</li>
+<li>1,151 combinations (16.2%) have no recall campaign on record.</li>
+</ol>
+<h2>How to cite</h2>
+<p>Irvine Used Cars (2026). <em>NHTSA recalls and complaints by make, model and model year (2012-2024)</em> (release 2026-11-28). Based on U.S. DOT National Highway Traffic Safety Administration (NHTSA), ODI recall and complaint flat files. <a href="https://www.irvineautosales.com/tools/car-recalls-complaints-by-model-2012-2024/">https://www.irvineautosales.com/tools/car-recalls-complaints-by-model-2012-2024/</a></p>
+<p>This dataset is provided as-is for information; it is not legal, tax or safety advice. Always confirm with the official source.</p>
+<footer>Published by Irvine Used Cars, Irvine, California. Data is provided as is; not legal, tax or financial advice.</footer>
+</body></html>
